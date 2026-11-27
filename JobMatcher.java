@@ -13,8 +13,8 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
 public class JobMatcher {
-    private static final String DB_URL = "jdbc:postgresql://localhost:5432/JobData";
-    private static final String DB_USER = "postgres";
+    private static final String DB_URL = System.getenv("DATABASE_URL");
+    private static final String DB_USER = System.getenv("DB_USER");
     private static final Map<String, Session> SESSIONS = new ConcurrentHashMap<>();
     private static final SecureRandom RANDOM = new SecureRandom();
     private static final int HASH_ITERATIONS = 210000;
@@ -41,7 +41,8 @@ public class JobMatcher {
             }
             System.out.println("User account tables are ready.");
         }
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
+        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
         server.createContext("/api/admin/login", JobMatcher::adminLogin);
         server.createContext("/api/admin/logout", JobMatcher::adminLogout);
         server.createContext("/api/admin/jobs", JobMatcher::adminJobs);
