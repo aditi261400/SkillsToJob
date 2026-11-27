@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillsToJob - Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+header {
+    background: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.brand {
+    color: #ea580c;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+header small {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 340px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border: 1px solid #e2e8f0;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 13px 0 6px;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid #fed7aa;
+    border-color: #ea580c;
+}
+
+.primary {
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px;
+    background: #ea580c;
+    color: white;
+}
+
+.status {
+    margin-top: 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+}
+
+.error {
+    color: #b91c1c;
+}
+
+.success {
+    color: #15803d;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.count {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.job-list {
+    display: grid;
+    gap: 12px;
+}
+
+.job {
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.job h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.company {
+    color: #ea580c;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.meta,
+.skills {
+    font-size: 13px;
+    color: #64748b;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.skills {
+    margin-top: 7px;
+    color: #334155;
+}
+
+.job a {
+    display: inline-block;
+    margin-top: 8px;
+    color: #c2410c;
+    font-size: 13px;
+}
+
+.delete {
+    background: #fff1f2;
+    color: #be123c;
+    white-space: nowrap;
+}
+
+.delete:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.empty {
+    padding: 20px;
+    color: #64748b;
+    text-align: center;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+}
+
+@media(max-width: 850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media(max-width: 480px) {
+    .job {
+        flex-direction: column;
+    }
+
+    .delete {
+        width: 100%;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">
+        SkillsToJob
+        <small>Admin Dashboard</small>
+    </div>
+
+    <button class="logout" id="logoutButton">
+        Log Out
+    </button>
+</header>
+
+<main>
+
+    <h1>Manage Job Listings</h1>
+
+    <p class="subtitle">
+        Add new opportunities and manage existing jobs stored in PostgreSQL.
+    </p>
+
+    <div class="layout">
+
+        <section class="panel">
+
+            <h2>Add New Job</h2>
+
+            <form id="jobForm">
+
+                <label for="title">Job Title *</label>
+                <input id="title" required maxlength="200"
+                       placeholder="Java Developer">
+
+                <label for="company">Company Name *</label>
+                <input id="company" required maxlength="200"
+                       placeholder="Company name">
+
+                <label for="industry">Industry</label>
+                <input id="industry" maxlength="150"
+                       placeholder="IT Services">
+
+                <label for="location">Location *</label>
+                <input id="location" required maxlength="200"
+                       placeholder="Pune, Maharashtra">
+
+                <label for="skills">Required Skills *</label>
+                <textarea id="skills" required maxlength="2000"
+                          placeholder="Java, SQL, HTML, CSS"></textarea>
+
+                <label for="careerUrl">Official Careers URL</label>
+                <input id="careerUrl" type="url" maxlength="1000"
+                       placeholder="https://example.com/careers">
+
+                <button class="primary" id="saveButton" type="submit">
+                    Save Job
+                </button>
+
+                <div id="formStatus" class="status" role="status"></div>
+
+            </form>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="toolbar">
+                <div>
+                    <h2 style="margin-bottom:6px">All Jobs</h2>
+                    <div class="count" id="jobCount">Loading jobs...</div>
+                </div>
+
+                <input id="search" type="search"
+                       placeholder="Search jobs...">
+            </div>
+
+            <div id="listStatus" class="status" role="status"></div>
+            <div id="jobList" class="job-list"></div>
+
+        </section>
+
+    </div>
+
+</main>
+
+<script>
+const jobList = document.getElementById("jobList");
+const jobCount = document.getElementById("jobCount");
+const listStatus = document.getElementById("listStatus");
+const formStatus = document.getElementById("formStatus");
+
+let jobs = [];
+
+function setStatus(element, message, type) {
+    element.textContent = message;
+    element.className = "status " + type;
+}
+
+async function requestJson(url, options = {}) {
+    const response = await fetch(url, {
+        ...options,
+        credentials: "same-origin",
+        cache: "no-store"
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (response.status === 401) {
+        window.location.replace("/login.html?admin=1");
+        throw new Error("Session expired. Please sign in again.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || "Request failed.");
+    }
+
+    return data;
+}
+
+async function loadJobs() {
+    jobCount.textContent = "Loading jobs...";
+    listStatus.textContent = "";
+
+    try {
+        jobs = await requestJson("/api/admin/jobs");
+        renderJobs();
+    } catch (error) {
+        jobCount.textContent = "Unable to load jobs";
+        setStatus(
+            listStatus,
+            error.message || "Could not connect to the server.",
+            "error"
+        );
+    }
+}
+
+function renderJobs() {
+    const term = document.getElementById("search").value
+        .trim().toLowerCase();
+
+    const filtered = jobs.filter(job => {
+        return [
+            job.title,
+            job.company,
+            job.location,
+            job.skills,
+            job.industry
+        ].some(value => String(value || "").toLowerCase().includes(term));
+    });
+
+    jobCount.textContent =
+        filtered.length + " shown · " + jobs.length + " total";
+
+    jobList.replaceChildren();
+
+    if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = jobs.length
+            ? "No jobs match your search."
+            : "No jobs found in the database.";
+
+        jobList.appendChild(empty);
+        return;
+    }
+
+    filtered.forEach(job => {
+        const card = document.createElement("article");
+        card.className = "job";
+
+        const info = document.createElement("div");
+
+        const title = document.createElement("h3");
+        title.textContent = job.title || "Untitled job";
+
+        const company = document.createElement("div");
+        company.className = "company";
+        company.textContent = job.company || "Unknown company";
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent =
+            (job.location || "Location not specified") +
+            (job.industry ? " · " + job.industry : "") +
+            " · " + (String(job.active) === "true" ? "Active" : "Inactive");
+
+        info.append(title, company, meta);
+
+        if (job.skills) {
+            const skills = document.createElement("div");
+            skills.className = "skills";
+            skills.textContent = "Required skills: " + job.skills;
+            info.appendChild(skills);
+        }
+
+        if (job.careerUrl && /^https?:\/\//i.test(job.careerUrl)) {
+            const link = document.createElement("a");
+            link.href = job.careerUrl;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "Official Careers Page";
+            info.appendChild(link);
+        }
+
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "delete";
+        deleteButton.type = "button";
+
+        const active = String(job.active) === "true";
+
+        deleteButton.textContent = active ? "Deactivate" : "Inactive";
+        deleteButton.disabled = !active;
+
+        deleteButton.addEventListener("click", function() {
+            deactivateJob(job.jobId);
+        });
+
+        card.append(info, deleteButton);
+        jobList.appendChild(card);
+    });
+}
+
+async function deactivateJob(id) {
+    if (!confirm(
+        "Deactivate this job? It will no longer appear in public search."
+    )) {
+        return;
+    }
+
+    try {
+        await requestJson(
+            "/api/admin/jobs?id=" + encodeURIComponent(id),
+            { method: "DELETE" }
+        );
+
+        setStatus(listStatus, "Job deactivated successfully.", "success");
+        await loadJobs();
+
+    } catch (error) {
+        setStatus(listStatus, error.message, "error");
+    }
+}
+
+document.getElementById("jobForm").addEventListener(
+    "submit",
+    async function(event) {
+        event.preventDefault();
+
+        const saveButton = document.getElementById("saveButton");
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+        formStatus.textContent = "";
+
+        const data = new URLSearchParams();
+
+        data.append("title", document.getElementById("title").value.trim());
+        data.append("company", document.getElementById("company").value.trim());
+        data.append("industry", document.getElementById("industry").value.trim());
+        data.append("location", document.getElementById("location").value.trim());
+        data.append("skills", document.getElementById("skills").value.trim());
+        data.append("careerUrl", document.getElementById("careerUrl").value.trim());
+
+        try {
+            await requestJson("/api/admin/jobs", {
+                method: "POST",
+                headers: {
+                    "Content-Type":
+                        "application/x-www-form-urlencoded;charset=UTF-8"
+                },
+                body: data.toString()
+            });
+
+            event.target.reset();
+
+            setStatus(
+                formStatus,
+                "Job saved successfully to PostgreSQL.",
+                "success"
+            );
+
+            await loadJobs();
+
+        } catch (error) {
+            setStatus(formStatus, error.message, "error");
+        } finally {
+            saveButton.disabled = false;
+            saveButton.textContent = "Save Job";
+        }
+    }
+);
+
+document.getElementById("search").addEventListener("input", renderJobs);
+
+document.getElementById("logoutButton").addEventListener(
+    "click",
+    async function() {
+        try {
+            await requestJson("/api/admin/logout", { method: "POST" });
+        } catch (error) {
+            // Redirect to login even if the server session has expired.
+        }
+
+        window.location.replace("/login.html");
+    }
+);
+
+loadJobs();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillsToJob - Welcome</title>
+
+<style>
+:root{--navy:#101D3A;--lemon:#F4FF91;--white:#fff}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;position:relative;overflow-x:hidden;display:flex;justify-content:center;align-items:center;padding:28px;background:radial-gradient(circle at 15% 15%,#26385e 0,transparent 32%),radial-gradient(circle at 85% 80%,#34436a 0,transparent 30%),var(--navy);color:var(--white)}
+body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;filter:blur(1px);z-index:0}
+body::before{width:280px;height:280px;left:-90px;top:-90px;background:#F4FF91;opacity:.10;animation:floatOne 9s ease-in-out infinite alternate}
+body::after{width:360px;height:360px;right:-130px;bottom:-150px;border:1px solid #F4FF91;opacity:.24;animation:floatTwo 11s ease-in-out infinite alternate}
+.container{position:relative;z-index:1;width:100%;max-width:850px;padding:48px 38px;background:rgba(13,25,51,.88);border:1px solid rgba(244,255,145,.28);border-radius:26px;box-shadow:0 28px 90px #0007;text-align:center;backdrop-filter:blur(12px);animation:riseIn .85s cubic-bezier(.2,.8,.2,1) both}
+.logo{color:var(--lemon);font-size:30px;font-weight:800;letter-spacing:1px;margin-bottom:35px;animation:fadeDown .8s .1s both}.logo::before{content:"✦ ";color:#fff}
+h1{font-size:clamp(28px,4vw,40px);color:#fff;margin-bottom:14px;animation:fadeUp .8s .2s both}h1 span{color:var(--lemon)}
+.subtitle{color:#d8deeb;line-height:1.75;margin-bottom:38px;animation:fadeUp .8s .32s both}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{position:relative;overflow:hidden;background:linear-gradient(145deg,#1b2a4c,#121f3d);border:1px solid #52607b;border-radius:19px;padding:30px 21px;transition:transform .35s,border-color .35s,box-shadow .35s;animation:cardIn .8s both}
+.card:nth-child(1){animation-delay:.38s}.card:nth-child(2){animation-delay:.52s}.card::before{content:"";position:absolute;inset:-80% auto auto -35%;width:170px;height:170px;border-radius:50%;background:#F4FF91;opacity:.07;transition:transform .5s}.card:hover{transform:translateY(-9px);border-color:var(--lemon);box-shadow:0 18px 40px #0005}.card:hover::before{transform:scale(1.8)}
+.icon{font-size:43px;margin-bottom:17px;transition:transform .35s}.card:hover .icon{transform:translateY(-5px) rotate(-5deg)}
+h2{font-size:23px;margin-bottom:12px;color:var(--lemon)}.card p{font-size:14px;color:#d1d8e7;line-height:1.7;min-height:48px;margin-bottom:22px}
+.btn{position:relative;display:block;width:100%;padding:14px;background:var(--lemon);color:var(--navy);text-decoration:none;border-radius:10px;font-weight:800;font-size:14px;transition:transform .25s,box-shadow .25s,background .25s}.btn:hover{background:#fff;transform:translateY(-3px);box-shadow:0 9px 22px #F4FF9140}.user-btn{background:transparent;color:var(--lemon);border:1px solid var(--lemon)}.user-btn:hover{background:var(--lemon);color:var(--navy)}
+footer{margin-top:35px;color:#aeb9cf;font-size:12px;animation:fadeUp .8s .65s both}
+@keyframes riseIn{from{opacity:0;transform:translateY(28px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}@keyframes cardIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}@keyframes floatOne{to{transform:translate(90px,70px)}}@keyframes floatTwo{to{transform:translate(-80px,-65px)}}
+@media(max-width:560px){.container{padding:32px 20px}.cards{grid-template-columns:1fr}.logo{font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+</head>
+
+<body>
+    <main class="container">
+        <div class="logo">SkillsToJob</div>
+
+        <h1>Welcome to <span>SkillsToJob</span></h1>
+
+        <p class="subtitle">
+            Find opportunities that match your skills.<br>
+            Please select how you want to continue.
+        </p>
+
+        <div class="cards">
+            <section class="card">
+                <div class="icon">🛡️</div>
+                <h2>Admin</h2>
+                <p>
+                    Manage job listings, companies and
+                    opportunities from the admin dashboard.
+                </p>
+                <a class="btn" href="/login.html?admin=1">
+                    Continue as Admin →
+                </a>
+            </section>
+
+            <section class="card">
+                <div class="icon">👤</div>
+                <h2>User</h2>
+                <p>
+                    Explore job opportunities and discover
+                    jobs matching your skills.
+                </p>
+                <a class="btn user-btn" href="/user-login.html">
+                    Continue as User →
+                </a>
+            </section>
+        </div>
+
+        <footer>
+            © 2026 SkillsToJob | Your Skills. Your Future.
+        </footer>
+    </main>
+</body>
+</html>

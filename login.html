@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillsToJob - Admin Login</title>
+
+<style>
+:root{--coffee:#493326;--latte:#D6B995;--cream:#F7F0E5;--ink:#38251c}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{min-height:100vh;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;padding:20px;background:radial-gradient(circle at 12% 15%,#98785b 0,transparent 32%),radial-gradient(circle at 90% 85%,#76553e 0,transparent 30%),linear-gradient(135deg,#2f211b,#493326 60%,#241812);color:var(--ink)}
+body::before{content:"";position:fixed;width:330px;height:330px;right:-150px;top:-150px;border:1px solid #D6B99566;border-radius:50%;box-shadow:0 0 0 35px #D6B9950d,0 0 0 70px #D6B9950a;animation:slowFloat 12s ease-in-out infinite alternate}
+.login-box{position:relative;width:100%;max-width:420px;padding:38px;background:var(--cream);border:1px solid #ead8c1;border-radius:23px;box-shadow:0 28px 80px #160d09a8;animation:boxIn .8s cubic-bezier(.2,.8,.2,1) both}
+.brand{display:inline-block;color:#806044;font-size:14px;font-weight:bold;letter-spacing:3px;margin-bottom:25px}.brand::before{content:"✦ ";color:#b08d68}
+h1{font-size:30px;margin-bottom:10px;color:var(--coffee)}p{color:#806d5c;line-height:1.6;margin-bottom:25px;font-size:14px}
+label{display:block;color:#604634;font-weight:bold;font-size:13px;margin:18px 0 8px}.input-wrap{position:relative}
+input{width:100%;padding:14px;background:#fffdf9;color:var(--ink);border:1px solid #dfcdb6;border-radius:10px;font-size:14px;transition:border-color .25s,box-shadow .25s}input::placeholder{color:#a28b73}input:focus{outline:none;border-color:#9b7652;box-shadow:0 0 0 3px #D6B99555}#password{padding-right:70px}
+.toggle-password{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:#806044;cursor:pointer;font-size:12px;font-weight:bold;width:auto;padding:5px;margin:0}
+button[type="submit"]{width:100%;padding:15px;margin-top:25px;border:none;border-radius:10px;background:var(--coffee);color:var(--cream);font-size:15px;font-weight:bold;cursor:pointer;transition:transform .25s,background .25s,box-shadow .25s}button[type="submit"]:hover:not(:disabled){background:#684a36;transform:translateY(-2px);box-shadow:0 9px 24px #49332635}button:disabled{opacity:.6;cursor:not-allowed}
+#message{margin-top:15px;color:#a33e2d;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.footer{text-align:center;font-size:12px;margin-top:25px;padding-top:18px;border-top:1px solid #e5d8c7;color:#907b66}
+@keyframes boxIn{from{opacity:0;transform:translateY(25px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes slowFloat{to{transform:translate(-45px,55px) rotate(12deg)}}
+@media(max-width:480px){.login-box{padding:28px 23px}h1{font-size:26px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <div class="brand">SKILLSTOJOB</div>
+
+    <h1>Admin Login</h1>
+
+    <p>Welcome back! Sign in to manage job opportunities.</p>
+
+    <form id="loginForm">
+
+        <label for="username">Admin Username</label>
+        <input
+            type="text"
+            id="username"
+            placeholder="Enter admin username"
+            autocomplete="username"
+            required
+        >
+
+        <label for="password">Password</label>
+
+        <div class="input-wrap">
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+            <button
+                type="button"
+                class="toggle-password"
+                id="togglePassword"
+                aria-label="Show password"
+                aria-pressed="false"
+            >SHOW</button>
+        </div>
+
+        <button type="submit" id="loginButton">
+            Sign In →
+        </button>
+
+        <div id="message" role="alert" aria-live="polite"></div>
+
+    </form>
+
+    <div class="footer">🔒 Authorized administrators only</div>
+
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const button = document.getElementById("loginButton");
+const message = document.getElementById("message");
+const password = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", function() {
+    const show = password.type === "password";
+
+    password.type = show ? "text" : "password";
+    togglePassword.textContent = show ? "HIDE" : "SHOW";
+    togglePassword.setAttribute("aria-label", show ? "Hide password" : "Show password");
+    togglePassword.setAttribute("aria-pressed", String(show));
+});
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    message.textContent = "";
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    const data = new URLSearchParams();
+
+    data.append(
+        "username",
+        document.getElementById("username").value.trim()
+    );
+
+    data.append("password", password.value);
+
+    try {
+        const response = await fetch("/api/admin/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+            },
+            body: data.toString(),
+            credentials: "same-origin"
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.ok) {
+            throw new Error(result.error || "Invalid username or password.");
+        }
+
+        window.location.href = "/admin.html";
+
+    } catch (error) {
+        message.textContent =
+            error.message || "Could not connect to the server.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Sign In →";
+    }
+});
+</script>
+
+</body>
+</html>

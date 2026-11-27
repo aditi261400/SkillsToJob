@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillsToJob | Find Your Next Opportunity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+ <script src="/script.js" defer></script>
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>Skills<span class="brand-light">ToJob</span></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#jobs">Find Jobs</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#skills">Explore Skills</a>
+      <a href="/shortlist.html" id="shortlistCount">Shortlist</a>
+    </nav>
+    <a class="nav-cta" id="userAccountLink" href="/user-login.html">User login</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR SKILLS. YOUR FUTURE.</div>
+        <h1>New skills.<br><span>New opportunities.</span></h1>
+        <p class="hero-copy">Your next chapter starts here. Discover opportunities that match your skills, your ambitions, and the future you want to build.</p>
+
+        <form class="search-panel" id="searchForm">
+          <label class="search-field">
+            <span class="field-icon">⌕</span>
+            <span class="field-input"><span class="field-label">What are you looking for?</span><input id="skillSearch" type="text" placeholder="Job title or skill" autocomplete="off"></span>
+          </label>
+          <span class="search-divider"></span>
+          <label class="search-field location-field">
+            <span class="field-icon">⌖</span>
+            <span class="field-input"><span class="field-label">Where?</span><input id="locationSearch" type="text" placeholder="City or remote" autocomplete="off"></span>
+          </label>
+          <button class="search-button" type="submit">Find my job <span>→</span></button>
+        </form>
+        <div class="popular-searches"><span>Popular:</span><button data-skill="Java">Java</button><button data-skill="Python">Python</button><button data-skill="UI/UX">UI/UX</button><button data-skill="Data Analyst">Data Analyst</button></div>
+      </div>
+      <a class="scroll-hint" href="#jobs"><span class="scroll-line"></span> SCROLL TO EXPLORE</a>
+      <div class="hero-note"><span class="note-spark">✦</span><span><strong>Your potential,</strong><br>matched with possibility.</span></div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>Find work that fits</strong><span>Less scrolling. More meaningful matches.</span></div>
+      <div class="trust-stat"><span class="stat-icon">✳</span><span><strong>Skill-first</strong><small>Recommendations</small></span></div>
+      <div class="trust-stat"><span class="stat-icon">↗</span><span><strong>Career-ready</strong><small>Insights & next steps</small></span></div>
+      <div class="trust-stat"><span class="stat-icon">◎</span><span><strong>Made for you</strong><small>Personalised discovery</small></span></div>
+    </section>
+
+    <section class="section jobs-section" id="jobs">
+      <div class="section-heading">
+        <div><p class="section-kicker">A GOOD PLACE TO START</p><h2>Opportunities with <span>your name on them.</span></h2><p class="section-subtitle">A preview of roles you could explore. Search by skills or location to narrow the list.</p></div>
+        <a class="text-link" href="#jobs">Explore all roles <span>↗</span></a>
+      </div>
+      <div class="filter-row">
+        <div class="filter-pills"><button class="filter-pill active" data-filter="All">All roles</button><button class="filter-pill" data-filter="Technology">Technology</button><button class="filter-pill" data-filter="Design">Design</button><button class="filter-pill" data-filter="Data">Data</button></div>
+        <span class="result-count" id="resultCount">6 opportunities</span>
+      </div>
+      <div class="job-grid" id="jobGrid"><div class="loading-card">Loading opportunities...</div></div>
+      <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>No matching roles yet</h3><p>Try another skill, job title, or location.</p><button id="clearSearch">Clear search</button></div>
+      <p class="demo-note">Job opportunities are loaded from the SkillsToJob database.</p>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="skills-copy"><p class="section-kicker">YOUR NEXT STEP STARTS HERE</p><h2>Know your strengths.<br><span>Grow into your next role.</span></h2><p>Discover the skills employers ask for, spot what you can build next, and make your learning count.</p><a href="#how-it-works" class="light-button">Discover your path <span>→</span></a></div>
+      <div class="skills-visual">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="skill-bubble bubble-one">Java</div><div class="skill-bubble bubble-two">Problem solving</div><div class="skill-bubble bubble-three">SQL</div><div class="skill-bubble bubble-four">Communication</div><div class="skill-bubble bubble-five">Python</div>
+        <div class="skill-core"><span>✦</span><strong>Your skills</strong><small>open doors</small></div>
+      </div>
+    </section>
+
+    <section class="section how-section" id="how-it-works">
+      <div class="center-heading"><p class="section-kicker">SIMPLE BY DESIGN</p><h2>Your next move, in <span>three steps.</span></h2></div>
+      <div class="steps-grid">
+        <article class="step-card"><span class="step-number">01</span><div class="step-icon">⌘</div><h3>Share your skills</h3><p>Add the skills you already have, what you studied, and the work you want to explore.</p></article>
+        <article class="step-card"><span class="step-number">02</span><div class="step-icon">✳</div><h3>Find your matches</h3><p>Explore relevant roles and see how your skills line up with each opportunity.</p></article>
+        <article class="step-card"><span class="step-number">03</span><div class="step-icon">↗</div><h3>Plan your next step</h3><p>Spot skills to strengthen and move forward with a clearer career direction.</p></article>
+      </div>
+    </section>
+
+    <section class="bottom-cta"><div><p class="section-kicker">YOUR FUTURE ISN'T ONE-SIZE-FITS-ALL</p><h2>Let your skills lead the way.</h2></div><a href="#jobs" class="cta-button">Find your opportunity <span>→</span></a></section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#"><span class="brand-mark">S</span><span>Skills<span class="brand-light">ToJob</span></span></a><p>Built around your skills. Designed for your next step.</p><span>© 2026 SkillsToJob · UI prototype</span></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
