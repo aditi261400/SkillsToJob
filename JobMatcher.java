@@ -54,19 +54,23 @@ public class JobMatcher {
         System.out.println("Server started: http://localhost:8080");
     }
 
-   private static Connection getConnection() throws SQLException {
-    String url = DB_URL;
+  
+    private static Connection getConnection() throws SQLException {
+        String url = DB_URL;
 
-    if (url.startsWith("postgres://") || url.startsWith("postgresql://")) {
-        URI uri = URI.create(url);
-        url = "jdbc:postgresql://" + uri.getHost() + ":" + uri.getPort()
-                + uri.getPath() + "?sslmode=require";
-    }
+        if (url.startsWith("postgres://") || url.startsWith("postgresql://")) {
+            URI uri = URI.create(url);
+            int port = uri.getPort() == -1 ? 5432 : uri.getPort();
 
-    return DriverManager.getConnection(
-            url, DB_USER, System.getenv("SKILLSTOJOB_DB_PASSWORD")
-    );
+            url = "jdbc:postgresql://" + uri.getHost() + ":" + port
+                    + uri.getPath() + "?sslmode=require";
+        }
+
+        return DriverManager.getConnection(
+                url, DB_USER, System.getenv("SKILLSTOJOB_DB_PASSWORD")
+        );
 }
+
 
     private static void adminLogin(HttpExchange x) throws IOException {
         if (!method(x,"POST")) { send(x,405,"{\"error\":\"POST required\"}","application/json"); return; }
